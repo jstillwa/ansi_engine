@@ -28,6 +28,79 @@ The engine uses only the Go standard library. It embeds IBM VGA (`8x16`, `8x8`, 
 
 ---
 
+## ASCII and Text-Only BBS Examples
+
+`ansi_engine` converts monochrome CP437 and ISO-8859-1 ASCII art into bitmap PNGs or UTF-8 text blocks.
+
+### Rendered ASCII PNGs
+
+| 45x10 CP437 `FILE_ID.DIZ` (`examples/file_id.diz`) | 72x23 Amiga Topaz 2+ (`examples/amiga_banner.asc`) |
+|---|---|
+| ![2x IBM VGA PNG of file_id.diz](docs/images/file_id_diz.png) | ![2x Amiga Topaz 2+ PNG of amiga_banner.asc](docs/images/amiga_banner.png) |
+
+#### 74x38 CP437 `.nfo` Release Card (`examples/bbs_nfo.nfo`)
+
+![2x IBM VGA PNG of bbs_nfo.nfo](docs/images/bbs_nfo.png)
+
+### Verbatim Unicode Text Output (`--format text`)
+
+Use `--format text` for UTF-8 art inside Slack `rich_text_preformatted` blocks or Mattermost ```` ```ascii ```` fences.
+
+Convert `examples/file_id.diz` to UTF-8 text.
+
+```bash
+./ansi-engine render examples/file_id.diz --format text
+```
+
+```text
+╔═══▓▒░ ANSI_ENGINE v0.1.0 // GO CLI ░▒▓════╗
+║   Zero-Dep CP437 / ANSI / SAUCE Engine    ║
+╠═══════════════════════════════════════════╣
+║ » 2x Crisp IBM VGA & Amiga Topaz PNGs     ║
+║ » 2-Frame Blink & Dial-Up Baud-Rate GIFs  ║
+║ » Slack Block Kit & Mattermost BBS Cards  ║
+║ » Interactive CRT BBS Menu HTTP Server    ║
+║ » 16-Color VGA Emoji Mosaic Generator     ║
+╠═══════════════════════════════════════════╣
+╚══[ ANSI_ENGINE ]═══[ 45x10 CP437 DIZ ]════╝
+```
+
+Compose a 44-column BBS bulletin with a drop shadow in UTF-8 text. This width fits mobile screens without wrapping.
+
+```bash
+./ansi-engine compose \
+  --title "ANSI_ENGINE // NODE 01" \
+  --banner "BBS" \
+  --banner-font small \
+  --frame double \
+  --shadow \
+  --width 44 \
+  --body "Mobile-safe 44-col CP437 card for Slack & Mattermost webhooks." \
+  --field "Mode=BBS Text Card" \
+  --field "Charset=CP437 Unicode" \
+  --footer "28800 BPS · CP437" \
+  --format text
+```
+
+```text
+╔══[ ANSI_ENGINE // NODE 01 ]════════════╗
+║              ___ ___ ___               ║▒▒
+║             | _ ) _ ) __|              ║▒▒
+║             | _ \ _ \__ \              ║▒▒
+║             |___/___/___/              ║▒▒
+╠════════════════════════════════════════╣▒▒
+║ Mobile-safe 44-col CP437 card for      ║▒▒
+║ Slack & Mattermost webhooks.           ║▒▒
+║                                        ║▒▒
+╠════════════════════════════════════════╣▒▒
+║ Mode    : BBS Text Card                ║▒▒
+║ Charset : CP437 Unicode                ║▒▒
+╚═════════[ 28800 BPS · CP437 ]══════════╝▒▒
+  ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+```
+
+---
+
 ## Slack and Mattermost Capabilities
 
 Slack and Mattermost do not parse raw ANSI escape codes (`\x1b[...m`). Raw codes appear as broken text such as `[1;36m`. Both clients also render code blocks with `1.47x` to `1.5x` line height. That spacing splits CP437 block and box characters (`░▒▓█▄▀╔═╗║`) into horizontal stripes.
@@ -242,6 +315,8 @@ export MATTERMOST_TOKEN="..."
 | [examples/welcome.ans](examples/welcome.ans) | 80x25 CP437 BBS welcome screen with half-block and shaded art, a 16-color VGA strip (`#AA5500` brown), non-iCE blinking `[ LIVE ]` cells, and a 128-byte `SAUCE00` record with `COMNT`. |
 | [examples/ice_cyber.ans](examples/ice_cyber.ans) | 80x25 CP437 iCE-color (`SAUCE NonBlink=true`) horizon piece using all 8 bright backgrounds (`BG 8-15`) with no blinking cells. |
 | [examples/file_id.diz](examples/file_id.diz) | 45x10 OEM CP437 BBS `FILE_ID.DIZ` archive card. |
+| [examples/bbs_nfo.nfo](examples/bbs_nfo.nfo) | 74x38 monochrome OEM CP437 `.nfo` release card with shaded headers, double-line frames, and a `SAUCE00` record (`IBM VGA`). |
+| [examples/amiga_banner.asc](examples/amiga_banner.asc) | 72x23 ISO-8859-1 Amiga ASCII banner with a `SAUCE00` record (`Amiga Topaz 2+`). |
 | [examples/bbs_menu.json](examples/bbs_menu.json) | 5-screen interactive menu tree (`main`, `messages`, `files`, `doors`, `sysop`) covering all 5 built-in VGA themes. |
 
 ---
