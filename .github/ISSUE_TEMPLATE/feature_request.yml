@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose a new capability, flag, or platform integration improvement
+title: "[feat]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Note that `ansi_engine` maintains a strict zero-external-dependency policy (Go standard library only).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow or ANSI/BBS rendering task is currently missing or difficult?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the CLI flag, Go API, or output format change you want.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target surface
+      options:
+        - CLI
+        - Go library packages (pkg/*)
+        - Slack integration
+        - Mattermost integration
+        - Rendering / fonts / themes
+        - Interactive menus (menu / serve-menu)
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Optional workarounds or alternative designs you considered.
+    validations:
+      required: false

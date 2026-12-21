@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a rendering, parsing, CLI, Slack, or Mattermost defect
+title: "[bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Never paste live Slack/Mattermost tokens or webhook URLs into this issue.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which area of ansi_engine is affected?
+      options:
+        - CLI (inspect / render / compose / menu / serve-menu / emoji-pack / send)
+        - ANSI / CP437 / SAUCE parser
+        - PNG / GIF / Mosaic / Text renderer
+        - BBS composer / FIGlet / menus
+        - Slack adapter
+        - Mattermost adapter
+        - Documentation / examples
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior clearly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command flags and minimal input (or `ansi-engine inspect --json` output).
+      placeholder: |
+        ansi-engine render sample.ans --format png --scale 2 --out out.png
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Go version, OS/arch, and ansi_engine version or commit SHA.
+      placeholder: "Go 1.24.0, macOS arm64, v0.1.0"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Hygiene check
+      options:
+        - label: I removed all tokens, webhook URLs, and private channel IDs from this report.
+          required: true

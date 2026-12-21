@@ -1,0 +1,299 @@
+{
+  "title": "CYBERNET BBS // NODE 01",
+  "author": "SysOp",
+  "group": "ANSI_ENGINE",
+  "default_screen": "main",
+  "theme": "classic-bbs",
+  "frame": "double",
+  "shadow": true,
+  "width": 68,
+  "columns": 2,
+  "screens": {
+    "main": {
+      "id": "main",
+      "title": "CYBERNET BBS // MAIN MENU",
+      "banner": "CYBERNET",
+      "banner_font": "small",
+      "subtitle": "|14NODE 01 |08· |1114400 BPS v.32bis |08· |10ONLINE |08· |15CALLER #4,209",
+      "theme": "classic-bbs",
+      "frame": "double",
+      "shadow": true,
+      "width": 68,
+      "columns": 2,
+      "selected": 0,
+      "prompt": "MAIN COMMAND [M,F,D,S,G]: _",
+      "footer": "SYSOP ONLINE · PRESS HOTKEY OR CLICK BUTTON",
+      "items": [
+        {
+          "key": "M",
+          "label": "Message Bases",
+          "description": "14 new",
+          "action_id": "nav_messages",
+          "value": "messages",
+          "target": "messages"
+        },
+        {
+          "key": "F",
+          "label": "File Areas",
+          "description": "428 files",
+          "action_id": "nav_files",
+          "value": "files",
+          "target": "files"
+        },
+        {
+          "key": "D",
+          "label": "Door Games",
+          "description": "4 doors",
+          "action_id": "nav_doors",
+          "value": "doors",
+          "target": "doors"
+        },
+        {
+          "key": "S",
+          "label": "SysOp Console",
+          "description": "4 nodes",
+          "action_id": "nav_sysop",
+          "value": "sysop",
+          "target": "sysop"
+        },
+        {
+          "key": "G",
+          "label": "Good-Bye",
+          "description": "Logoff",
+          "action_id": "act_logoff",
+          "value": "logoff",
+          "style": "danger",
+          "status": "NO CARRIER — Thanks for calling CYBERNET BBS! (14400 bps)"
+        }
+      ]
+    },
+    "messages": {
+      "id": "messages",
+      "title": "MESSAGE BASES // FIDONET 1:234/56",
+      "banner": "MESSAGES",
+      "banner_font": "small",
+      "subtitle": "|154 ACTIVE ECHOES |08· |1414 UNREAD POSTS |08· |11QWK PACKETS READY",
+      "theme": "ice-blue",
+      "frame": "double",
+      "shadow": true,
+      "width": 76,
+      "columns": 1,
+      "selected": 0,
+      "prompt": "MSG AREA [1,2,3,4,B]: _",
+      "footer": "PRESS [B] TO RETURN TO MAIN MENU",
+      "items": [
+        {
+          "key": "1",
+          "label": "Local General",
+          "description": "Community chatter & intros (6 new)",
+          "action_id": "msg_general",
+          "value": "msg_general",
+          "status": "Opened [1] Local General — 6 new messages since last call."
+        },
+        {
+          "key": "2",
+          "label": "ANSI & ASCII Art",
+          "description": "ACiD/iCE releases & SAUCE (5 new)",
+          "action_id": "msg_ansi",
+          "value": "msg_ansi",
+          "status": "Opened [2] ANSI & ASCII Art — 5 new artworks & critiques."
+        },
+        {
+          "key": "3",
+          "label": "Retro Computing",
+          "description": "IBM VGA, Amiga Topaz & DOS (3 new)",
+          "action_id": "msg_retro",
+          "value": "msg_retro",
+          "status": "Opened [3] Retro Computing — 3 new threads on 9px VGA LGE."
+        },
+        {
+          "key": "4",
+          "label": "SysOp Bulletins",
+          "description": "System notices & maintenance log",
+          "action_id": "msg_sysop",
+          "value": "msg_sysop",
+          "status": "Opened [4] SysOp Bulletins — Node 02 USR Courier online!"
+        },
+        {
+          "key": "B",
+          "label": "Back to Main Menu",
+          "description": "Return to CYBERNET Main Menu",
+          "action_id": "nav_main_from_msg",
+          "value": "main",
+          "target": "main"
+        }
+      ]
+    },
+    "files": {
+      "id": "files",
+      "title": "FILE AREAS // ZMODEM-8K READY",
+      "banner": "FILES",
+      "banner_font": "small",
+      "subtitle": "|10RATIO: FREE |08· |15428 FILES ONLINE |08· |14FILE_ID.DIZ INDEXED",
+      "theme": "green-crt",
+      "frame": "single",
+      "shadow": true,
+      "width": 76,
+      "columns": 1,
+      "selected": 0,
+      "prompt": "FILE AREA [1,2,3,4,B]: _",
+      "footer": "ZMODEM AUTO-DOWNLOAD ENABLED · [B] MAIN MENU",
+      "items": [
+        {
+          "key": "1",
+          "label": "ANSI Art Packs",
+          "description": "CP437 & iCE packs (142 files)",
+          "action_id": "file_ansi",
+          "value": "file_ansi",
+          "status": "Listing [1] ANSI Art Packs — Latest: ANSE-95A.ZIP (welcome.ans + ice_cyber.ans)"
+        },
+        {
+          "key": "2",
+          "label": "DOS & Terminal Utils",
+          "description": "SyncTERM & PabloDraw (96 files)",
+          "action_id": "file_dos",
+          "value": "file_dos",
+          "status": "Listing [2] DOS & Terminal Utils — 96 verified ZIP archives."
+        },
+        {
+          "key": "3",
+          "label": "MOD & Chiptune Music",
+          "description": "ProTracker & S3M mods (118 files)",
+          "action_id": "file_mod",
+          "value": "file_mod",
+          "status": "Listing [3] MOD & Chiptune Music — 118 classic tracker modules."
+        },
+        {
+          "key": "4",
+          "label": "BBS Doors & Tools",
+          "description": "InterBBS & SAUCE utils (72 files)",
+          "action_id": "file_doors",
+          "value": "file_doors",
+          "status": "Listing [4] BBS Doors & Tools — 72 sysop utilities ready."
+        },
+        {
+          "key": "B",
+          "label": "Back to Main Menu",
+          "description": "Return to CYBERNET Main Menu",
+          "action_id": "nav_main_from_files",
+          "value": "main",
+          "target": "main"
+        }
+      ]
+    },
+    "doors": {
+      "id": "doors",
+      "title": "DOOR GAMES // INTER-BBS ARENA",
+      "banner": "DOORS",
+      "banner_font": "small",
+      "subtitle": "|134 DOORS INSTALLED |08· |11DAILY TURNS RESET AT 00:00 UTC",
+      "theme": "cyber",
+      "frame": "double",
+      "shadow": true,
+      "width": 76,
+      "columns": 1,
+      "selected": 0,
+      "prompt": "LAUNCH DOOR [1,2,3,4,B]: _",
+      "footer": "HIGH SCORES SYNCED VIA FIDONET · [B] MAIN MENU",
+      "items": [
+        {
+          "key": "1",
+          "label": "Legend of the Red Dragon",
+          "description": "Classic RPG (12 fights left)",
+          "action_id": "door_lord",
+          "value": "lord",
+          "status": "Launching LORD v4.07 on Node 01 — The Red Dragon awaits!"
+        },
+        {
+          "key": "2",
+          "label": "TradeWars 2002",
+          "description": "5,000-sector galactic trade",
+          "action_id": "door_tw2002",
+          "value": "tw2002",
+          "status": "Launching TradeWars 2002 — Docked at Stardock Sector 1."
+        },
+        {
+          "key": "3",
+          "label": "Usurper",
+          "description": "Dungeon crawler RPG (v0.20d)",
+          "action_id": "door_usurper",
+          "value": "usurper",
+          "status": "Launching Usurper — Entering the Town Square."
+        },
+        {
+          "key": "4",
+          "label": "Barren Realms Elite",
+          "description": "Inter-BBS planetary strategy",
+          "action_id": "door_bre",
+          "value": "bre",
+          "status": "Launching BRE — Inter-BBS League Round #12 active."
+        },
+        {
+          "key": "B",
+          "label": "Back to Main Menu",
+          "description": "Return to CYBERNET Main Menu",
+          "action_id": "nav_main_from_doors",
+          "value": "main",
+          "target": "main"
+        }
+      ]
+    },
+    "sysop": {
+      "id": "sysop",
+      "title": "SYSOP CONSOLE // NODE DIAGNOSTICS",
+      "banner": "SYSOP",
+      "banner_font": "small",
+      "subtitle": "|14UPTIME: 142 DAYS |08· |15LOAD: 0.08 |08· |10MODEM POOL: 4/4 READY",
+      "theme": "amber",
+      "frame": "mixed-h",
+      "shadow": true,
+      "width": 76,
+      "columns": 1,
+      "selected": 0,
+      "prompt": "SYSOP CMD [1,2,3,4,B]: _",
+      "footer": "SECURITY LEVEL 255 · [B] MAIN MENU",
+      "items": [
+        {
+          "key": "1",
+          "label": "Node Status",
+          "description": "4 active USR Courier nodes",
+          "action_id": "sys_nodes",
+          "value": "nodes",
+          "status": "Node 01: Active (14400) · Node 02-04: Waiting for Caller."
+        },
+        {
+          "key": "2",
+          "label": "Last 10 Callers",
+          "description": "Recent logins & baud rates",
+          "action_id": "sys_callers",
+          "value": "callers",
+          "status": "Last callers: NeonByte (14400), AcidKing (28800), PixelFox (9600)."
+        },
+        {
+          "key": "3",
+          "label": "System Bulletin",
+          "description": "Broadcast to Slack/Mattermost",
+          "action_id": "sys_bulletin",
+          "value": "bulletin",
+          "status": "Bulletin queued for Slack Block Kit & Mattermost channels."
+        },
+        {
+          "key": "4",
+          "label": "Page SysOp",
+          "description": "Ring console bell for chat",
+          "action_id": "sys_page",
+          "value": "page",
+          "status": "Paging SysOp... *BEEP* *BEEP* SysOp is available for chat!"
+        },
+        {
+          "key": "B",
+          "label": "Back to Main Menu",
+          "description": "Return to CYBERNET Main Menu",
+          "action_id": "nav_main_from_sysop",
+          "value": "main",
+          "target": "main"
+        }
+      ]
+    }
+  }
+}
