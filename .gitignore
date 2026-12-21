@@ -1,0 +1,30 @@
+# Compiled binaries
+/ansi-engine
+/ansi_engine
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Release packaging output
+/dist/
+
+# Go test & coverage output
+*.test
+*.out
+*.coverprofile
+coverage.txt
+coverage.html
+
+# macOS Finder metadata
+.DS_Store
+._*
+
+# Editor and IDE files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
