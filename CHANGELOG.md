@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Switched project license from MIT to Apache-2.0 and added a `NOTICE` attribution file.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

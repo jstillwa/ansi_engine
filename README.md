@@ -342,4 +342,4 @@ pkg/mattermost/     Mattermost ```ascii/card/media/KaTeX/interactive menu builde
 
 - Guides: [Slack Setup](docs/slack-setup.md), [Mattermost Setup](docs/mattermost-setup.md), [Interactive BBS Menus](docs/interactive-menus.md)
 - Research: [Slack Platform Research](docs/research/slack.md), [Mattermost Platform Research](docs/research/mattermost.md), [ANSI and CP437 Format Notes](docs/research/ansi-formats.md)
-- Project: [Contributing](CONTRIBUTING.md), [Security Policy](SECURITY.md), [Changelog](CHANGELOG.md), [MIT License](LICENSE), [Third-Party Font Licenses](THIRD_PARTY_LICENSES.md)
+- Project: [Contributing](CONTRIBUTING.md), [Security Policy](SECURITY.md), [Changelog](CHANGELOG.md), [Apache-2.0 License](LICENSE), [Notice](NOTICE), [Third-Party Font Licenses](THIRD_PARTY_LICENSES.md)
